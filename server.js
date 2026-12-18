@@ -1,6 +1,12 @@
 const express = require('express');
+const http = require('http');
 
 const app = express();
+
+app.use((req, res, next) => {
+    console.log(`${req.method} is made to ${req.url}`);
+    next();
+})
 
 app.get("/products", (req, res) => {
     res.send("<h1>Here is the list of all products.</h2>");
